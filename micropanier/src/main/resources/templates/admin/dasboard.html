@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Tableau de Bord - Administration</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}"> <!-- Fichier CSS personnalisé -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"> <!-- FontAwesome pour les icônes -->
+</head>
+<body>
+<!-- Barre de navigation -->
+<div th:insert="~{fragments/header :: header}"></div>
+<!-- Contenu principal -->
+<div class="container mt-5">
+    <h1>Tableau de Bord</h1>
+
+    <!-- Statistiques des Ventes -->
+    <h2>Statistiques des Ventes</h2>
+    <div class="alert alert-info">
+        <strong>Montant Total des Ventes :</strong> <span th:text="${statsVente.montantTotalVentes}"></span> XOF
+    </div>
+
+    <!-- Graphique des Ventes avec Chart.js -->
+    <h3>Graphique des Ventes</h3>
+    <canvas id="chartVentes"></canvas>
+
+    <h2 class="mt-5">Produits les Plus Vendus</h2>
+    <table class="table">
+        <thead>
+        <tr>
+            <th>Produit</th>
+            <th>Quantité Vendue</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="produit : ${produitsVendus}">
+            <td th:text="${produit.nomProduit}"></td> <!-- Utiliser nomProduit ici -->
+            <td th:text="${produit.quantiteVendue}"></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <!-- Meilleurs Clients -->
+    <h2 class="mt-5">Meilleurs Clients</h2>
+    <table class="table">
+        <thead>
+        <tr>
+            <th>Client</th>
+            <th>Montant Total</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="client : ${meilleursClients}">
+            <td th:text="${client.nomClient}"></td> <!-- Utiliser nomClient ici -->
+            <td th:text="${client.totalDepenses}"></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <!-- Graphique des Meilleurs Clients avec Chart.js -->
+    <h3>Graphique des Meilleurs Clients</h3>
+    <canvas id="chartClients"></canvas>
+</div>
+
+<!-- Scripts JavaScript -->
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const labelsVentes = produitsVendus.empty ? [] : produitsVendus.map(produit => produit.nomProduit);
+        const dataVentes = produitsVendus.empty ? [] : produitsVendus.map(produit => produit.quantiteVendue);
+
+        // Créez le graphique seulement si des données existent
+        if (labelsVentes.length > 0 && dataVentes.length > 0) {
+            const ctx = document.getElementById('chartVentes').getContext('2d');
+            const chart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labelsVentes,
+                    datasets: [{
+                        label: 'Quantité Vendue',
+                        data: dataVentes,
+                        backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                        borderColor: 'rgba(75, 192, 192, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        } else {
+            console.log("Aucune donnée à afficher pour les ventes.");
+        }
+
+        // Graphique des Meilleurs Clients
+        const ctxClients = document.getElementById('chartClients').getContext('2d');
+        const labelsClients = meilleursClients.empty ? [] : meilleursClients.map(client => client.nomClient);
+        const dataClients = meilleursClients.empty ? [] : meilleursClients.map(client => client.totalDepenses);
+
+        if (labelsClients.length > 0 && dataClients.length > 0) {
+            const chartClients = new Chart(ctxClients, {
+                type: 'bar',
+                data: {
+                    labels: labelsClients,
+                    datasets: [{
+                        label: 'Montant Total',
+                        data: dataClients,
+                        backgroundColor: 'rgba(153, 102, 255, 0.2)',
+                        borderColor: 'rgba(153, 102, 255, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        } else {
+            document.getElementById('chartClients').innerHTML = '<p>Aucun client à afficher.</p>';
+        }
+    });
+</script>
+
+
+<div th:if="${#lists.size(produitsVendus) == 0}">
+    <p>Aucun produit vendu pour le moment.</p>
+</div>
+<div th:if="${#lists.size(meilleursClients) == 0}">
+    <p>Aucun meilleur client pour le moment.</p>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Mon Site E-Commerce</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+
+<nav>
+  <ul>
+    <li><a th:href="@{/ui/products}">Produits</a></li>
+    <li><a th:href="@{/ui/login-utilisateur}">Connexion Propriétaire</a></li>
+    <li><a th:href="@{/ui/login-client}">Connexion Client</a></li>
+    <li><a th:href="@{/ui/inscription-client}">S'inscrire</a></li>
+  </ul>
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header bg-success text-white">
+          <h5 class="modal-title" id="loginModalLabel">Connexion</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form th:action="@{/login}" method="post" th:object="${user}">
+            <div class="mb-3">
+              <label for="username" class="form-label">Nom d'utilisateur :</label>
+              <input type="text" id="username" name="username" required placeholder="Entrer votre nom d'utilisateur" class="form-control" />
+            </div>
+            <div class="mb-3">
+              <label for="password" class="form-label">Mot de passe :</label>
+              <input type="password" id="password" name="password" required placeholder="Entrer votre mot de passe" class="form-control" />
+            </div>
+            <div class="d-grid">
+              <button type="submit" class="btn btn-success">Se connecter</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div th:replace="${page}"></div> <!-- Pour inclure les différentes pages -->
+
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+    <title>Gestion des Commandes</title>
+    <!-- Intégration de Bootstrap -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+    <style>
+        h1 {
+            text-align: center;
+            margin-top: 100px; /* Ajuste la valeur en fonction de la hauteur de ton header */
+            color: #8B0A1A; /* Couleur personnalisée */
+        }
+        .commandes-container {
+            max-width: 800px;
+            margin: 20px auto;
+        }
+        .commande {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        h3 {
+            color: #00008B;
+        }
+        label {
+            margin-right: 10px;
+        }
+        select {
+            margin-bottom: 15px;
+        }
+        button {
+            background-color: #8B0A1A;
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #00008B;
+        }
+    </style>
+</head>
+<body>
+<!-- Header -->
+<div th:insert="~{fragments/header :: header}"></div>
+
+<!-- Titre de la page -->
+<h1>Gestion des Commandes</h1>
+
+<!-- Liste des commandes -->
+<div class="commandes-container">
+    <div th:each="commande : ${commandes}">
+        <div class="commande">
+            <h3 th:text="'Commande #' + ${commande.id}">Commande #</h3>
+            <p th:text="'Client: ' + ${commande.client.nom}">Nom du client</p>
+            <p>État : <span th:text="${commande.etat}">État</span></p>
+
+            <!-- Formulaire de modification de l'état de la commande -->
+            <form th:action="@{/commandes/etat/{id}(id=${commande.idcommande})}" method="post">
+                <div class="form-group">
+                    <label for="nouvelEtat">Changer l'état :</label>
+                    <select name="nouvelEtat" id="nouvelEtat" class="form-control">
+                        <option value="EN ATTENTE" th:selected="${commande.etat == 'EN ATTENTE'}">En préparation</option>
+                        <option value="PAYE" th:selected="${commande.etat == 'PAYE'}">Expédiée</option>
+                        <option value="LIVREE" th:selected="${commande.etat == 'LIVREE'}">Livrée</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Modifier l'état</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Intégration des scripts Bootstrap -->
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

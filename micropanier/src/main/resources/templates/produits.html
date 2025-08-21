@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <title>Produits</title>
+    <style>
+        /* Styles pour les images */
+        .card-img-top {
+            height: 200px; /* Hauteur fixe */
+            object-fit: contain; /* Conserve le ratio d'aspect sans découpage */
+        }
+    </style>
+</head>
+<body>
+<!-- Inclusion du header -->
+<div th:insert="~{fragments/header :: header}"></div>
+
+<div class="container mt-5">
+    <h1 class="text-center">Toutes Les nouveautés</h1>
+    <div th:if="${message}" class="alert alert-warning mt-3">
+        <span th:text="${message}"></span>
+    </div>
+    <div class="row">
+        <div class="col-md-4" th:each="produit : ${produits}">
+            <div class="card mb-4">
+                <img th:src="@{'http://localhost:8080/images/' + ${produit.urlPhoto}}" class="card-img-top" alt="Image du produit"/>
+                <div class="card-body">
+                    <h5 class="card-title">[[${produit.nom}]]</h5>
+                    <p class="card-text"><strong>Prix: </strong>[[${produit.prix}]] CFA</p>
+                    <div class="d-flex justify-content-between">
+                        <a th:href="@{'/produits/' + ${produit.idproduit}}" class="btn btn-primary">Détails</a>
+                        <form th:action="@{/paniers/ajouter}" method="post" class="d-inline">
+                            <input type="hidden" name="produitId" th:value="${produit.idproduit}">
+                            <input type="hidden" name="quantite" value="1"> <!-- Si vous avez besoin d'une quantité -->
+                            <input type="hidden" name="prix" th:value="${produit.prix}">
+                            <button type="submit" class="btn btn-success">Ajouter au panier</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

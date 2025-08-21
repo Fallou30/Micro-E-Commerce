@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+  <title>Mon Panier</title>
+</head>
+<body>
+<!-- Inclusion du header -->
+<div th:insert="~{fragments/header :: header}"></div>
+<div class="container mt-5">
+  <h1 class="text-center">Mon Panier</h1>
+  <div th:if="${message}" class="alert alert-warning mt-3">
+    <span th:text="${message}"></span>
+  </div>
+  <table class="table table-striped mt-4">
+    <thead>
+    <tr>
+      <th>Produit</th>
+      <th>Prix</th>
+      <th>Quantité</th>
+      <th>Total</th>
+      <th>Action</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="panier : ${paniers}">
+      <td>[[${panier.produit.nom}]]</td>
+      <td>[[${panier.produit.prix}]] €</td>
+      <td>[[${panier.quantite}]]</td>
+      <td>[[${panier.produit.prix * panier.quantite}]] €</td>
+      <td>
+        <form action="/user/panier/supprimer/[[${panier.id}]]" method="post">
+          <button type="submit" class="btn btn-danger">Supprimer</button>
+        </form>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+  <a class="badge-primary" href="/user/panier">Passer une commande</a>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

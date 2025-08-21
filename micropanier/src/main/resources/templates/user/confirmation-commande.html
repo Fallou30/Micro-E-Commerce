@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+    <title>Confirmation de Commande</title>
+    <!-- Intégration de Bootstrap -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #f9f9f9;
+            font-family: Arial, sans-serif;
+        }
+        h1 {
+            text-align: center;
+            margin-top: 30px;
+            color: #8B0A1A; /* Couleur personnalisée */
+        }
+        .confirmation-container {
+            max-width: 600px;
+            margin: 50px auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        p {
+            font-size: 18px;
+            margin: 15px 0;
+        }
+        a {
+            margin-top: 20px;
+            display: inline-block;
+            background-color: #00008B;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+        a:hover {
+            background-color: #8B0A1A;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Conteneur de confirmation -->
+<div class="confirmation-container">
+    <h1>Confirmation de Commande</h1>
+
+    <p>Merci pour votre commande, <span th:text="${client.nom}">Nom du client</span> !</p>
+    <p>Votre commande <strong>#<span th:text="${commande.idcommande}">ID de la commande</span></strong> a bien été reçue.</p>
+
+    <a th:href="@{/produits}" class="btn btn-primary">Retourner à la boutique</a>
+</div>
+
+<!-- Intégration des scripts Bootstrap -->
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+</body>
+</html>

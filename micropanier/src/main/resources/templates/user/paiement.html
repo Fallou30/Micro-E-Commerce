@@ -1,0 +1,27 @@
+<html xmlns:th="http://www.thymeleaf.org"  lang="fr">
+<head>
+    <title>Paiement</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+
+<h1>Finaliser le Paiement</h1>
+<div th:insert="~{fragments/header :: header}"></div>
+<div class="paiement-container">
+    <form th:action="@{/paiements/creer}" method="post">
+        <input type="hidden" th:value="${commande.id}" name="commandeId"/>
+
+        <label for="moyen">Sélectionner le mode de paiement :</label>
+        <select name="moyen" id="moyen">
+            <option value="Wave">Wave</option>
+            <option value="Orange Money">Orange Money</option>
+        </select>
+
+        <button type="submit">Payer maintenant</button>
+    </form>
+</div>
+
+</body>
+
+
+</html>

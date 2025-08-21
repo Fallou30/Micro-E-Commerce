@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Mon E-Commerce</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <style>
+        /* Styles personnalisés pour la barre de navigation */
+        .navbar {
+            transition: background-color 0.3s;
+        }
+        .navbar.scrolled {
+            background-color: #f8f9fa; /* couleur d'arrière-plan lorsque la page est scrollée */
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top" th:fragment="header">
+    <a class="navbar-brand" th:href="@{/produits}">Mon E-Commerce</a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mr-auto">
+            <li class="nav-item">
+                <a class="nav-link" th:href="@{/produits}">Produits</a>
+            </li>
+        </ul>
+        <ul class="navbar-nav ml-auto" th:if="${#authorization.expression('hasRole(''ROLE_USER'')')}">
+            <li class="nav-item">
+                <a class="nav-link" th:href="@{/paniers/{id}(id=${#authentication.principal.id})}">Mon Panier</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" th:href="@{/paiements/{id}(id=${#authentication.principal.id})}">Paiements</a>
+            </li>
+        </ul>
+
+        <ul class="navbar-nav ml-auto">
+            <li class="nav-item" th:if="${#authorization.expression('hasRole(''ROLE_ADMIN'')')}">
+                <a class="nav-link" th:href="@{/admin/dasboard}">Dashboard</a>
+            </li>
+            <li class="nav-item" th:if="${#authorization.expression('hasRole(''ROLE_ADMIN'')')}">
+                <a class="nav-link" th:href="@{/gererProduit}">Gérer Produits</a>
+            </li>
+            <li class="nav-item" th:if="${#authorization.expression('hasRole(''ROLE_ADMIN'')')}">
+                <a class="nav-link" th:href="@{/clients}">Gérer Clients</a>
+            </li>
+            <li class="nav-item" th:if="${#authorization.expression('hasRole(''ROLE_ADMIN'')')}">
+                <a class="nav-link" th:href="@{/commandes}">Gérer Commandes</a>
+            </li>
+        </ul>
+        <ul class="navbar-nav ms-auto">
+            <li class="nav-item" th:if="${#authorization.expression('!isAuthenticated()')}">
+                <a class="btn btn-outline-success me-2" th:href="@{/login}">Se connecter</a>
+                <a class="btn btn-outline-success" th:href="@{/inscription-client}">S'inscrire</a>
+            </li>
+            <li class="nav-item" th:if="${#authorization.expression('isAuthenticated()')}">
+                <div class="d-flex flex-column align-items-end">
+                    <a class="btn btn-outline-danger mt-2" th:href="@{/logout}">Se déconnecter</a>
+                </div>
+                <span class="navbar-text" th:text="${#authentication.principal.nom}">Utilisateur</span>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Gestion des erreurs -->
+<div th:if="${param.error}" class="alert alert-danger" role="alert">
+    Erreur de connexion. Veuillez vérifier vos informations.
+</div>
+
+<!-- Main content -->
+<div class="container" style="margin-top: 70px;"> <!-- Ajout de marge pour éviter le chevauchement avec le nav -->
+    <h1>Bienvenue sur notre site E-Commerce !</h1>
+    <p>Parcourez nos produits et profitez des meilleures offres.</p>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Changement de la couleur de la barre de navigation lors du défilement
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (navbar) {
+                console.log('Scrolling...'); // Pour vérifier si l'événement de défilement est détecté
+                if (window.scrollY > 10) {
+                    navbar.classList.add('scrolled');
+                    console.log('Navbar scrolled added.'); // Vérifiez si la classe est ajoutée
+                } else {
+                    navbar.classList.remove('scrolled');
+                    console.log('Navbar scrolled removed.'); // Vérifiez si la classe est supprimée
+                }
+            }
+        });
+    });
+</script>
+
+
+</body>
+</html>

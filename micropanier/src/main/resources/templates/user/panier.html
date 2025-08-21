@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Votre Panier</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa; /* Couleur de fond */
+        }
+        .panier-container {
+            background-color: #ffffff; /* Couleur du conteneur du panier */
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+        }
+        .panier-item {
+            border-bottom: 1px solid #dee2e6; /* Ligne de séparation */
+            padding: 10px 0;
+        }
+        .panier-item:last-child {
+            border-bottom: none; /* Supprimer la ligne de séparation pour le dernier élément */
+        }
+        h1 {
+            text-align: center; /* Centrer le titre */
+            color: #343a40; /* Couleur du titre */
+        }
+        .btn-custom {
+            background-color: #007bff; /* Couleur personnalisée pour le bouton */
+            color: white; /* Couleur du texte du bouton */
+        }
+        .btn-custom:hover {
+            background-color: #0056b3; /* Couleur du bouton au survol */
+        }
+    </style>
+</head>
+<body>
+
+<div th:insert="~{fragments/header :: header}"></div>
+
+<h1>Votre Panier</h1>
+
+<div class="container panier-container">
+    <div th:each="item : ${panier.items}">
+        <div class="panier-item">
+            <h3 th:text="${item.produit.nom}">Nom du Produit</h3>
+            <p>Quantité: <span th:text="${item.quantite}">Quantité</span></p>
+            <p>Prix unitaire: <span th:text="${item.produit.prix}">Prix</span> FCFA</p>
+        </div>
+    </div>
+    <p class="font-weight-bold">Total: <span th:text="${panier.prixTotal}">Total</span> FCFA</p>
+
+    <form th:action="@{/commandes}" method="post" class="text-center mt-4">
+        <input type="hidden" th:name="utilisateurId" th:value="${utilisateurId}" />
+        <input type="hidden" th:name="total" th:value="${panier.prixTotal}" />
+        <button type="submit" class="btn btn-custom">Passer la commande</button>
+    </form>
+    <div class="text-center mt-3">
+        <a th:href="@{/user/gestion-paniers}" class="btn btn-secondary">Retour</a>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

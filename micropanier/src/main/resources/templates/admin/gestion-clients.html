@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+  <title>Gestion des Clients</title>
+  <!-- Intégration de Bootstrap -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <style>
+    h1 {
+      text-align: center;
+      margin-top: 100px; /* Ajuste la valeur en fonction de la hauteur de ton header */
+      color: #8B0A1A; /* Couleur personnalisée */
+    }
+    .clients-container {
+      max-width: 800px;
+      margin: 20px auto;
+    }
+    .client {
+      background-color: #f9f9f9;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    h3 {
+      color: #00008B;
+    }
+    button {
+      background-color: #8B0A1A;
+      color: white;
+      padding: 8px 15px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #00008B;
+    }
+    a {
+      color: #00008B;
+      margin-right: 10px;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+      color: #8B0A1A;
+    }
+  </style>
+</head>
+<body>
+<!-- Header -->
+<div th:insert="~{fragments/header :: header}"></div>
+
+<!-- Titre de la page -->
+<h1>Gestion des Clients</h1>
+
+<!-- Liste des clients -->
+<div class="clients-container">
+  <div th:each="client : ${clients}">
+    <div class="client">
+      <h3 th:text="${client.nom}">Nom du Client</h3>
+      <p>Email : <span th:text="${client.email}">Email</span></p>
+
+      <!-- Boutons d'action pour modifier et supprimer le client -->
+      <a th:href="@{/admin/modifierClient/{id}(id=${client.idclient})}" class="btn btn-link">Modifier</a>
+
+      <form th:action="@{/clients/{id}(id=${client.idclient})}" method="post" class="d-inline">
+        <input type="hidden" name="_method" value="delete"/>
+        <button type="submit" class="btn btn-danger">Supprimer</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Intégration des scripts Bootstrap -->
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

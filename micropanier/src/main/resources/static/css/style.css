@@ -1,0 +1,37 @@
+.produits-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around; /* Espace autour des colonnes */
+    margin-top: 20px;
+}
+
+.produits-list {
+    flex: 0 1 calc(25% - 20px); /* 4 colonnes avec un écart */
+    margin: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* Petit effet d'ombre pour les produits */
+    border-radius: 5px;
+    padding: 10px;
+    text-align: center;
+}
+
+.produit img {
+    width: 100%;
+    height: auto;
+    max-height: 200px; /* Limite la taille de l'image */
+    object-fit: cover;
+}
+
+.produit h3 {
+    margin: 10px 0;
+}
+
+.produit p {
+    font-size: 1.2em;
+}
+
+.produit a, .produit form button {
+    margin-top: 10px;
+    display: block;
+    width: 100%;
+    text-align: center;
+}
